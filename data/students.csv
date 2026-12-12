@@ -1,0 +1,11 @@
+roll,name,course,marks
+1,Asha,CSE,86.5
+2,Ravi,ECE,abc
+3,Meera,CSE,93
+4,Kabir,ME,71.5
+3,Duplicate,CSE,50
+5,Zoya,ECE,64
+6,,ME,70
+7,Dev,ECE,120
+8,Nisha,ME
+9,Tara,CSE,68

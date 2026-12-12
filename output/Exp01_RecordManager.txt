@@ -1,0 +1,55 @@
+=== ADD ===
+  ADDED      : Asha (101)
+  ADDED      : Ravi (102)
+  ADDED      : Meera (103)
+  ADDED      : Kabir (104)
+  ADDED      : Zoya (105)
+  ADD FAILED : roll no 102 already exists
+
+=== DISPLAY (insertion order - ArrayList) ===
+  ROLL   NAME        MARKS
+  101    Asha         82.5
+  102    Ravi         67.0
+  103    Meera        91.0
+  104    Kabir        74.5
+  105    Zoya         67.0
+  Total records: 5 | unique roll nos in HashSet: 5
+
+=== SEARCH (HashMap) ===
+  search(103) -> 103    Meera        91.0
+  search(999) -> not found
+
+=== UPDATE ===
+  update(102) -> true
+  update(999) -> false
+  after update: 102    Ravi Kumar   72.0
+
+=== DELETE ===
+  delete(104) -> true
+  delete(104) again -> false
+  After delete:
+  ROLL   NAME        MARKS
+  101    Asha         82.5
+  102    Ravi Kumar   72.0
+  103    Meera        91.0
+  105    Zoya         67.0
+  Total records: 4 | unique roll nos in HashSet: 4
+
+=== SORT BY MARKS (ascending, Comparator) ===
+  ROLL   NAME        MARKS
+  105    Zoya         67.0
+  102    Ravi Kumar   72.0
+  101    Asha         82.5
+  103    Meera        91.0
+  Total records: 4 | unique roll nos in HashSet: 4
+
+=== SORT BY MARKS (descending, Comparator.reversed()) ===
+  ROLL   NAME        MARKS
+  103    Meera        91.0
+  101    Asha         82.5
+  102    Ravi Kumar   72.0
+  105    Zoya         67.0
+  Total records: 4 | unique roll nos in HashSet: 4
+
+Roll 104 can be added again after deletion:
+  ADDED      : Kabir (104)

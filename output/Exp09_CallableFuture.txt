@@ -1,0 +1,27 @@
+=== Part 1: Callable<Integer> + Future.get() ===
+  submitted; isDone right now? false, false, false
+  square computed by pool-1-thread-2
+  sum computed by pool-1-thread-3
+  factorial computed by pool-1-thread-1
+  10!            = 3628800
+  25^2           = 625
+  sum(1..100)    = 5050
+  isDone now?      true, true, true
+
+  invokeAll() on a list of Callables:
+    2^3 = 8
+    3^3 = 27
+    4^3 = 64
+
+  Exception inside a Callable is wrapped in ExecutionException:
+    caught: java.lang.NumberFormatException: For input string: "12a"
+
+=== Part 2: ScheduledExecutorService ===
+  13:09:43.030  scheduling a task with a 2-second delay
+  13:09:43.034  fixed-rate reminder (every 500 ms)
+  13:09:43.538  fixed-rate reminder (every 500 ms)
+  13:09:44.042  fixed-rate reminder (every 500 ms)
+  13:09:44.042  fixed-rate task cancelled after 3 runs
+  13:09:45.044  delayed task running on pool-2-thread-1
+  13:09:45.048  delayed task result (2^10) = 1024
+  schedulers shut down

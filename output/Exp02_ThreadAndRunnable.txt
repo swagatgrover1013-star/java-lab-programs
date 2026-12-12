@@ -1,0 +1,25 @@
+Main thread name: main
+Starting threads with start() ...
+
+<main> doing its own work 1
+        [Lambda-Runnable] tick 1
+    [Runnable-Task] letter A
+[Thread-Subclass] number 1
+[Thread-Subclass] number 2
+    [Runnable-Task] letter B
+<main> doing its own work 2
+        [Lambda-Runnable] tick 2
+[Thread-Subclass] number 3
+    [Runnable-Task] letter C
+<main> doing its own work 3
+[Thread-Subclass] number 4
+        [Lambda-Runnable] tick 3
+    [Runnable-Task] letter D
+[Thread-Subclass] number 5
+[Thread-Subclass] finished
+    [Runnable-Task] letter E
+    [Runnable-Task] finished
+
+All threads done. Lines above are interleaved, which shows concurrent execution.
+Note: calling run() directly executes in the CURRENT thread:
+  run() executed by: main

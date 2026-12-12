@@ -1,0 +1,11 @@
+8 threads: 4 place orders (qty 1) and 4 restock (qty 2), 5 calls each.
+Expected: ordered=20, stocked=40. Each call has 50 ms of non-critical work.
+
+A) synchronized methods:           ordered=20, stocked=40     time =  2490 ms
+B) synchronized blocks (2 locks):  ordered=20, stocked=40     time =   304 ms
+
+Comparison:
+  - Both versions give the correct totals, so both are thread-safe.
+  - A: 40 calls x 50 ms run one after another (~2000 ms): one lock covers everything.
+  - B: slow work runs in parallel; only the '+=' is serialised (~250 ms).
+  - Keep critical sections small, and use separate locks for independent data.

@@ -1,0 +1,39 @@
+=== INSERT ===
+How many students to add? 2
+Student 1:
+  id     : 6
+  name   : Nisha
+  course : BCA
+  marks  : 81
+  -> executeUpdate(INSERT) affected 1 row(s)
+Student 2:
+  id     : 1
+  name   : Duplicate
+  course : MCA
+  marks  : 50
+  -> not inserted: id 1 already exists (0 rows affected)
+  ID   NAME       COURSE        MARKS
+  1    Asha       B.Tech CSE     86.5
+  2    Ravi       BCA            72.0
+  3    Meera      B.Tech CSE     91.0
+  4    Kabir      MCA            64.5
+  5    Zoya       BCA            79.0
+  6    Nisha      BCA            81.0
+  (6 rows returned by executeQuery)
+
+=== UPDATE ===
+Course whose marks get +5 grace: BCA
+  -> executeUpdate(UPDATE) affected 3 row(s)
+
+=== DELETE ===
+Enter id to delete: 4
+  -> executeUpdate(DELETE) affected 1 row(s)
+
+=== SELECT (executeQuery) ===
+  ID   NAME       COURSE        MARKS
+  1    Asha       B.Tech CSE     86.5
+  2    Ravi       BCA            77.0
+  3    Meera      B.Tech CSE     91.0
+  5    Zoya       BCA            84.0
+  6    Nisha      BCA            86.0
+  (5 rows returned by executeQuery)

@@ -1,0 +1,22 @@
+Initial balance = 10000
+2 threads deposit Rs 1 x 100000, 2 threads withdraw Rs 1 x 100000
+Expected final balance = 10000
+
+--- WITHOUT synchronization ---
+  run 1: balance =  16223  WRONG (off by 6223)  (18 ms)
+  run 2: balance = -29813  WRONG (off by 39813)  (3 ms)
+  run 3: balance = -44307  WRONG (off by 54307)  (1 ms)
+  run 4: balance = -11924  WRONG (off by 21924)  (0 ms)
+  run 5: balance =  10043  WRONG (off by 43)  (0 ms)
+  inconsistent results in 5 of 5 runs
+
+--- WITH synchronized methods ---
+  run 1: balance =  10000  correct  (25 ms)
+  run 2: balance =  10000  correct  (7 ms)
+  run 3: balance =  10000  correct  (8 ms)
+  run 4: balance =  10000  correct  (10 ms)
+  run 5: balance =  10000  correct  (10 ms)
+
+Why: two threads can both read the same old balance, each add/subtract,
+and the second write overwrites the first (a lost update). synchronized
+makes the read-modify-write atomic and also makes the change visible to other threads.

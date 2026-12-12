@@ -1,0 +1,25 @@
+=== Part 1: Lifecycle states ===
+  after new Thread()      : NEW
+  inside run(): state = RUNNABLE
+  while busy looping      : RUNNABLE
+  during sleep(400)       : TIMED_WAITING
+  during LOCK.wait()      : WAITING
+  needs lock held by main : BLOCKED
+  after run() completes   : TERMINATED
+
+=== Part 2: Daemon thread ===
+  isDaemon = true, main isDaemon = false
+  setDaemon() after start() -> IllegalThreadStateException
+
+=== Part 3: Thread priorities ===
+  MIN=1 NORM=5 MAX=10
+  [daemon] heartbeat 1
+  LowPriority=1, NormPriority=5, HighPriority=10
+  [daemon] heartbeat 2
+  LowPriority  counted 61,934,126 in 200 ms
+  HighPriority counted 62,135,224 in 200 ms
+  NormPriority counted 62,570,650 in 200 ms
+  (Priority is only a hint to the OS scheduler; on multi-core machines the
+   counts are often similar, so programs must never depend on priorities.)
+
+main() ends now -> JVM exits even though the daemon thread is still looping.

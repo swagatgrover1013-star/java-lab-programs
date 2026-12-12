@@ -1,0 +1,32 @@
+  Balances: 101-Asha=5000.00  102-Ravi=2000.00  | total=7000.00
+
+Transfer Rs 1500.00 from A/c 101 to A/c 102
+  step 1: debit done (not yet committed)
+  step 2: credit done
+  COMMIT  -> transfer successful
+  Balances: 101-Asha=3500.00  102-Ravi=3500.00  | total=7000.00
+
+Transfer Rs 9000.00 from A/c 102 to A/c 101
+  ERROR   -> JdbcSQLIntegrityConstraintViolationException
+     SQL state  : 23513
+     Error code : 23513
+     Message    : Check constraint violation: "CONSTRAINT_E4: "
+  ROLLBACK -> all changes of this transaction undone
+  Balances: 101-Asha=3500.00  102-Ravi=3500.00  | total=7000.00
+
+Transfer Rs 500.00 from A/c 101 to A/c 999
+  step 1: debit done (not yet committed)
+  ERROR   -> SQLException
+     SQL state  : 02000
+     Error code : 1002
+     Message    : Target account 999 not found
+  ROLLBACK -> all changes of this transaction undone
+  Balances: 101-Asha=3500.00  102-Ravi=3500.00  | total=7000.00
+
+Case 4: invalid SQL -> SQLSyntaxErrorException
+  JdbcSQLSyntaxErrorException
+     SQL state  : 42001  (class 42 = syntax error / access rule)
+     Error code : 42001
+     Message    : Syntax error in SQL statement "[*]SELEC * FROM Account"; expected "SAVEPOINT, SCRIPT, SHUTDOWN"
+
+The total stays 7000.00 in every case: money is never created or lost.

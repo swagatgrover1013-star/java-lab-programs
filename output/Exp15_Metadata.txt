@@ -1,0 +1,40 @@
+=== DatabaseMetaData ===
+  Database product name : H2
+  Database version      : 2.2.224 (2023-09-17)
+  JDBC driver name      : H2 JDBC Driver
+  JDBC driver version   : 2.2.224 (2023-09-17)
+  JDBC spec version     : 4.2
+  Connection URL        : jdbc:h2:./data/labdb
+  User name             : SA
+  Supports transactions : true
+  Supports batch updates: true
+
+  User tables in schema PUBLIC:
+    - COURSE
+    - EMPLOYEE
+    - STUDENT
+    - STUDENTRECORD
+
+  Columns of table COURSE (from DatabaseMetaData.getColumns):
+    CODE      CHARACTER VARYING  size=10   nullable=NO
+    TITLE     CHARACTER VARYING  size=60   nullable=NO
+    CREDITS   INTEGER            size=32   nullable=YES
+    FEE       DECIMAL            size=10   nullable=YES
+    START_ON  DATE               size=10   nullable=YES
+  Primary key of COURSE : CODE
+
+=== ResultSetMetaData for: SELECT * FROM Course ===
+  Column count : 5
+  Table name   : COURSE (schema PUBLIC)
+
+  #   NAME      SQL TYPE           JAVA CLASS               PRECISION NULLABLE
+  1   CODE      CHARACTER VARYING  java.lang.String         10        NO      
+  2   TITLE     CHARACTER VARYING  java.lang.String         60        NO      
+  3   CREDITS   INTEGER            java.lang.Integer        32        YES     
+  4   FEE       DECIMAL            java.math.BigDecimal     10        YES     
+  5   START_ON  DATE               java.sql.Date            10        YES     
+
+  Generic table printer driven by metadata:
+  CODE              TITLE             CREDITS           FEE               START_ON          
+  CS301             Java Programming  4                 15000.00          2026-07-01        
+  CS302             Database Systems  3                 12000.00          2026-07-01        

@@ -1,0 +1,22 @@
+Created fixed thread pool with 3 threads; submitting 6 tasks
+
+main: all tasks submitted (tasks 4-6 wait in the queue for a free thread)
+
+main: shutdown() called -> isShutdown=true, isTerminated=false
+main: task 99 rejected after shutdown()
+
+13:09:41.343  Task 2 STARTED  on pool-1-thread-2
+13:09:41.343  Task 3 STARTED  on pool-1-thread-3
+13:09:41.343  Task 1 STARTED  on pool-1-thread-1
+13:09:41.712  Task 1 FINISHED on pool-1-thread-1
+13:09:41.712  Task 4 STARTED  on pool-1-thread-1
+13:09:41.758  Task 2 FINISHED on pool-1-thread-2
+13:09:41.758  Task 5 STARTED  on pool-1-thread-2
+13:09:41.804  Task 3 FINISHED on pool-1-thread-3
+13:09:41.804  Task 6 STARTED  on pool-1-thread-3
+13:09:42.226  Task 4 FINISHED on pool-1-thread-1
+13:09:42.321  Task 5 FINISHED on pool-1-thread-2
+13:09:42.416  Task 6 FINISHED on pool-1-thread-3
+
+main: awaitTermination() -> all tasks completed, isTerminated=true
+Only 3 thread names appear above: the pool reuses its threads.

@@ -1,0 +1,41 @@
+Source list: [42, 7, 19, 42, 88, 3, 19, 56, 71, 7, 64, 25]
+
+=== Intermediate operations ===
+  filter(even)        : [42, 42, 88, 56, 64]
+  map(n * n)          : [1764, 49, 361, 1764, 7744, 9, 361, 3136, 5041, 49, 4096, 625]
+  distinct()          : [42, 7, 19, 88, 3, 56, 71, 64, 25]
+  sorted()            : [3, 7, 7, 19, 19, 25, 42, 42, 56, 64, 71, 88]
+  sorted(reverse)     : [88, 71, 64, 56, 42, 42, 25, 19, 19, 7, 7, 3]
+  limit(4)            : [42, 7, 19, 42]
+  skip(8)             : [71, 7, 64, 25]
+  distinct+sorted+skip(2)+limit(3) : [19, 25, 42]
+
+=== Terminal operations ===
+  count()             : 12
+  count(> 50)         : 4
+  min()               : 3
+  max()               : 88
+  findFirst(> 60)     : 88
+  findFirst(> 100)    : Optional.empty -> none
+  anyMatch(> 80)      : true
+  allMatch(> 0)       : true
+  noneMatch(< 0)      : true
+  reduce(sum)         : 443
+  reduce(product 1..6): 720
+  reduce(max)         : 88
+
+=== Stream vs conventional loop: sum of squares of distinct odd numbers ===
+  loop   result = 6085  (needs a HashSet, an if and a mutable sum)
+  stream result = 6085  (filter -> distinct -> map -> sum, no mutable state)
+
+=== Lazy evaluation: intermediate ops run only when a terminal op is called ===
+  pipeline built (filter n > 80), nothing printed yet. Now calling findFirst():
+  filter(42) filter(7) filter(19) filter(42) filter(88)
+  result = 88 -> stopped at the first match; 71, 7, 64, 25 were never examined
+
+=== Same operations on Employee objects ===
+  top 3 earners       : [Arjun, Meera, Asha]
+  departments         : [Finance, HR, IT]
+  lowest paid         : Ravi
+  total IT payroll    : 214000.0
+  anyone in HR > 50k? : false

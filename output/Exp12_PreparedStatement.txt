@@ -1,0 +1,46 @@
+=== 1. INSERT with PreparedStatement ===
+  inserted: 1, Asha
+  inserted: 2, Ravi
+  inserted: 3, Meera
+  inserted: 4, D'Souza
+
+=== 2. SEARCH with PreparedStatement ===
+  search name = "Meera"
+    3   Meera      B.Tech CSE    91.0
+    -> 1 row(s)
+  search name = "D'Souza"  (apostrophe handled automatically)
+    4   D'Souza    MCA           68.0
+    -> 1 row(s)
+
+=== 3. UPDATE with PreparedStatement ===
+  updateMarks(2, 78.5) -> rows affected = 1
+    2   Ravi       BCA           78.5
+    -> 1 row(s)
+
+=== 4. Re-using one PreparedStatement (compiled once, run many times) ===
+    id 1 -> Asha 86.5
+    id 2 -> Ravi 78.5
+    id 3 -> Meera 91.0
+
+=== 5. COMPARISON: string concatenation vs PreparedStatement ===
+  (a) concatenated SQL: SELECT * FROM Student WHERE name = 'D'Souza'
+    -> FAILS with syntax error (the quote in the name breaks the SQL)
+
+  (b) SQL injection input: nobody' OR '1'='1
+      concatenated SQL : SELECT * FROM Student WHERE name = 'nobody' OR '1'='1'
+      Statement result :
+    1   Asha       B.Tech CSE    86.5
+    2   Ravi       BCA           78.5
+    3   Meera      B.Tech CSE    91.0
+    4   D'Souza    MCA           68.0
+    -> 4 row(s)
+      ^ every row leaked, because OR '1'='1' is always true
+      PreparedStatement result (same input):
+    -> 0 row(s)
+      ^ the whole input is treated as a name value, not as SQL
+
+Summary
+Concatenation     : unsafe (SQL injection), breaks on quotes, re-parsed every time,
+                    needs manual quoting/formatting of values
+PreparedStatement : values sent separately from SQL, injection-proof, type-safe
+                    setters, precompiled and reusable, cleaner code

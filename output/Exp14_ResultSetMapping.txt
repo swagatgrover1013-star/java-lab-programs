@@ -1,0 +1,13 @@
+Mapped 5 rows into ArrayList<Student>:
+
+  Student{id=1, name=Asha  , course=B.Tech CSE, marks= 86.5, grade=A , admitted=2024-07-15, scholarship=true}
+  Student{id=2, name=Ravi  , course=BCA       , marks= 58.0, grade=C , admitted=2024-07-20, scholarship=false}
+  Student{id=3, name=Meera , course=B.Tech CSE, marks= 93.0, grade=A+, admitted=2023-08-01, scholarship=true}
+  Student{id=4, name=Kabir , course=MCA       , marks= 71.5, grade=B , admitted=2025-01-10, scholarship=false}
+  Student{id=5, name=Zoya  , course=BCA       , marks= 37.0, grade=F , admitted=2024-07-22, scholarship=false}
+
+Working with the collection (no further database access):
+  Average marks : 69.20
+  Topper        : Meera (93.0)
+  Above average : [Asha, Meera, Kabir]
+  Failed (<40)  : [Zoya]

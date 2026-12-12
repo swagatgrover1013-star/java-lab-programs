@@ -1,0 +1,92 @@
+
+===== EMPLOYEE MANAGEMENT =====
+1-Add  2-Display All  3-Search by ID  4-Update  5-Delete  6-Exit
+Enter choice: 1
+  Employee ID : 1
+  Name        : Asha
+  Department  : IT
+  Salary      : 72000
+  >> Employee added.
+
+===== EMPLOYEE MANAGEMENT =====
+1-Add  2-Display All  3-Search by ID  4-Update  5-Delete  6-Exit
+Enter choice: 1
+  Employee ID : 2
+  Name        : Ravi
+  Department  : HR
+  Salary      : 45000
+  >> Employee added.
+
+===== EMPLOYEE MANAGEMENT =====
+1-Add  2-Display All  3-Search by ID  4-Update  5-Delete  6-Exit
+Enter choice: 1
+  Employee ID : 3
+  Name        : Meera
+  Department  : Finance
+  Salary      : 88000
+  >> Employee added.
+
+===== EMPLOYEE MANAGEMENT =====
+1-Add  2-Display All  3-Search by ID  4-Update  5-Delete  6-Exit
+Enter choice: 1
+  Employee ID : 2
+  Name        : Copy
+  Department  : IT
+  Salary      : 1000
+  >> ID 2 already exists. Not added.
+
+===== EMPLOYEE MANAGEMENT =====
+1-Add  2-Display All  3-Search by ID  4-Update  5-Delete  6-Exit
+Enter choice: 2
+  ID    NAME         DEPT           SALARY
+  ----------------------------------------
+  1     Asha         IT           72000.00
+  2     Ravi         HR           45000.00
+  3     Meera        Finance      88000.00
+  3 record(s)
+
+===== EMPLOYEE MANAGEMENT =====
+1-Add  2-Display All  3-Search by ID  4-Update  5-Delete  6-Exit
+Enter choice: 3
+  Enter ID to search: 2
+  >> Found: 2 | Ravi | HR | 45000.00
+
+===== EMPLOYEE MANAGEMENT =====
+1-Add  2-Display All  3-Search by ID  4-Update  5-Delete  6-Exit
+Enter choice: 3
+  Enter ID to search: 9
+  >> No employee with ID 9
+
+===== EMPLOYEE MANAGEMENT =====
+1-Add  2-Display All  3-Search by ID  4-Update  5-Delete  6-Exit
+Enter choice: 4
+  Enter ID to update: 2
+  New department : Admin
+  New salary     : 50000
+  >> Employee updated.
+
+===== EMPLOYEE MANAGEMENT =====
+1-Add  2-Display All  3-Search by ID  4-Update  5-Delete  6-Exit
+Enter choice: 5
+  Enter ID to delete: 3
+  Are you sure? (y/n): y
+  >> Employee deleted.
+
+===== EMPLOYEE MANAGEMENT =====
+1-Add  2-Display All  3-Search by ID  4-Update  5-Delete  6-Exit
+Enter choice: 2
+  ID    NAME         DEPT           SALARY
+  ----------------------------------------
+  1     Asha         IT           72000.00
+  2     Ravi         Admin        50000.00
+  2 record(s)
+
+===== EMPLOYEE MANAGEMENT =====
+1-Add  2-Display All  3-Search by ID  4-Update  5-Delete  6-Exit
+Enter choice: 7
+  Invalid choice. Enter 1-6.
+
+===== EMPLOYEE MANAGEMENT =====
+1-Add  2-Display All  3-Search by ID  4-Update  5-Delete  6-Exit
+Enter choice: 6
+Goodbye!

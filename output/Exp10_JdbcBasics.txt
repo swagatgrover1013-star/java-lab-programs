@@ -1,0 +1,16 @@
+Step 1: Connected -> jdbc:h2:./data/labdb  (autoCommit=true)
+Step 2: Table Student created
+Step 3: Inserted 5 rows using Statement.executeUpdate()
+Step 4: SELECT * FROM Student
+
+  ID   NAME     COURSE        MARKS
+  ---------------------------------
+  1    Asha     B.Tech CSE     86.5
+  2    Ravi     BCA            72.0
+  3    Meera    B.Tech CSE     91.0
+  4    Kabir    MCA            64.5
+  5    Zoya     BCA            79.0
+
+  Records: 5, average marks: 78.60
+
+Step 5: ResultSet, Statement and Connection closed by try-with-resources

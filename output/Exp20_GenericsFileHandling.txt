@@ -1,0 +1,35 @@
+=== Part A: Generics ===
+  Box<String>  : Box[Hello Generics] -> length 14
+  Box<Integer> : Box[42] -> doubled 84
+  Box<Student> empty? true
+  Box<Student> : Box[Student{1, Asha, CSE, 86.5}] -> name Asha
+  Repository<String>  : [Delhi, Pune], get(1) = Pune
+  Repository<Integer> : [78, 91, 66], average = 78.33
+  Repository<Student> : size 2, get(0) = Student{2, Ravi, ECE, 72.0}
+  Generic method average(List<Double>) = 4.0
+
+=== Part B: File handling + collections ===
+  Reading data\students.csv
+    line 3 SKIPPED: "2,Ravi,ECE,abc" -> not a number (For input string: "abc")
+    line 6 SKIPPED: "3,Duplicate,CSE,50" -> duplicate roll no 3
+    line 8 SKIPPED: "6,,ME,70" -> name is empty
+    line 9 SKIPPED: "7,Dev,ECE,120" -> marks 120.0 out of range 0-100
+    line 10 SKIPPED: "8,Nisha,ME" -> expected 4 fields, found 3
+  Valid records loaded into ArrayList: 5
+    Student{1, Asha, CSE, 86.5}
+    Student{3, Meera, CSE, 93.0}
+    Student{4, Kabir, ME, 71.5}
+    Student{5, Zoya, ECE, 64.0}
+    Student{9, Tara, CSE, 68.0}
+
+  Search roll 4 -> Student{4, Kabir, ME, 71.5}
+  Updated roll 4 (+5 grace) -> Student{4, Kabir, ME, 76.5}
+  Added +2 to every CSE student
+
+  Written 5 records to data\students_updated.csv. File contents:
+    roll,name,course,marks
+    1,Asha,CSE,88.5
+    3,Meera,CSE,95.0
+    4,Kabir,ME,76.5
+    5,Zoya,ECE,64.0
+    9,Tara,CSE,70.0

@@ -1,0 +1,62 @@
+=== 1. Sorting ===
+  (a) anonymous Comparator - by salary ascending:
+    104 Ravi    HR           45000
+    105 Zoya    IT           54000
+    102 Kabir   Finance      61000
+    101 Asha    IT           72000
+    103 Meera   IT           88000
+    106 Arjun   Finance      93000
+  (b) lambda Comparator - by salary descending:
+    106 Arjun   Finance      93000
+    103 Meera   IT           88000
+    101 Asha    IT           72000
+    102 Kabir   Finance      61000
+    105 Zoya    IT           54000
+    104 Ravi    HR           45000
+  (c) method references - by dept, then name:
+    106 Arjun   Finance      93000
+    102 Kabir   Finance      61000
+    104 Ravi    HR           45000
+    101 Asha    IT           72000
+    103 Meera   IT           88000
+    105 Zoya    IT           54000
+  (d) static method reference Employee::compareByName -> [Arjun, Asha, Kabir, Meera, Ravi, Zoya]
+
+=== 2. Predicate<Employee> (filter) ===
+  IT employees          : [Asha, Zoya, Meera]
+  salary > 60000       : [Asha, Meera, Kabir, Arjun]
+  IT AND salary > 60000: [Asha, Meera]
+  NOT IT               : [Ravi, Kabir, Arjun]
+  IT OR salary > 90000 : [Asha, Zoya, Meera, Arjun]
+
+=== 3. Function<T,R> (transform) ===
+  Ravi   email=ravi@company.com     bonus= 4500.0  upper(email)=RAVI@COMPANY.COM
+  Asha   email=asha@company.com     bonus= 7200.0  upper(email)=ASHA@COMPANY.COM
+  Zoya   email=zoya@company.com     bonus= 5400.0  upper(email)=ZOYA@COMPANY.COM
+
+=== 4. Consumer<T> (display) ===
+  Ravi works in HR
+  Asha works in IT
+  Zoya works in IT
+  Meera works in IT
+  Kabir works in Finance
+  Arjun works in Finance
+  Method reference System.out::println on names:
+Ravi
+Asha
+Zoya
+Meera
+Kabir
+Arjun
+
+=== 5. Supplier<T> (generate) ===
+  generated: 201 Nisha   Trainee      31000
+  generated: 202 Dev     Trainee      34000
+  generated: 203 Tara    Trainee      30000
+  ArrayList::new supplied an empty list, size = 0
+
+=== 6. Other functional interfaces ===
+  BiFunction hike(50000, 10%) = 55000.0
+  UnaryOperator trim("  hi  ") = [hi]
+  BinaryOperator Math::max(3.5, 9.1) = 9.1
+  custom @FunctionalInterface SalaryRule tax on 88000 = 17600.0

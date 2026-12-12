@@ -1,0 +1,44 @@
+Total students: 9
+
+1. toList()   - students with 75+ marks : [Asha, Meera, Nisha]
+2. toSet()    - unique cities           : [Delhi, Mumbai, Pune]
+3. joining()  - all names (sorted)      : [Arjun, Asha, Dev, Kabir, Meera, Nisha, Ravi, Tara, Zoya]
+
+4. groupingBy(course) - group-wise records:
+   CSE:
+      1 Asha   Delhi    86.5
+      3 Meera  Pune     93.0
+      6 Arjun  Mumbai   35.5
+      9 Tara   Pune     68.0
+   ECE:
+      2 Ravi   Mumbai   38.0
+      5 Zoya   Pune     64.0
+      8 Dev    Delhi    55.0
+   ME:
+      4 Kabir  Delhi    71.5
+      7 Nisha  Delhi    79.0
+
+5. counting() - students per course : {CSE=4, ECE=3, ME=2}
+               students per city   : {Delhi=4, Mumbai=2, Pune=3}
+
+6. partitioningBy(marks >= 40):
+      PASS (7) : [Asha, Meera, Kabir, Zoya, Nisha, Dev, Tara]
+      FAIL (2) : [Ravi, Arjun]
+
+7. summarizingDouble(marks) - whole class:
+      count=9  average=65.61  min=35.5  max=93.0  sum=590.5
+
+8. groupingBy + summarizingDouble - course-wise report:
+      COURSE COUNT  AVERAGE    MIN    MAX
+      CSE        4    70.75   35.5   93.0
+      ECE        3    52.33   38.0   64.0
+      ME         2    75.25   71.5   79.0
+
+9. More analytics:
+      topper in CSE : Meera (93.0)
+      topper in ECE : Zoya (64.0)
+      topper in ME : Nisha (79.0)
+      CSE pass=3 fail=1
+      ECE pass=2 fail=1
+      ME pass=2 fail=0
+      grade bands: {A (85+)=Asha, Meera, B (60-84)=Kabir, Zoya, Nisha, Tara, C (40-59)=Dev, F (<40)=Ravi, Arjun}
